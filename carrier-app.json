@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "appKey": "qa-task-desk-web",
+  "name": "QA Task Desk",
+  "surface": "web",
+  "owner": { "team": "CarrierOS QA", "contact": "qa-task-desk@example.com" },
+  "source": { "provider": "github", "repo": "prajakta-centera/carrier-qa-task-desk", "defaultBranch": "main" },
+  "features": [{ "key": "tasks.sync", "name": "Task sync", "protected": true }],
+  "offers": [
+    { "key": "task-desk-monthly", "name": "Task Desk monthly", "interval": "month", "amountCents": 500, "currency": "usd", "featureKeys": ["tasks.sync"] }
+  ],
+  "web": {
+    "baseUrl": "https://prajakta-centera.github.io/carrier-qa-task-desk",
+    "redirectUris": ["https://prajakta-centera.github.io/carrier-qa-task-desk/auth/callback"],
+    "healthPath": "/healthz"
+  },
+  "distribution": { "channels": ["staging", "production"] },
+  "listing": {
+    "summary": "A synthetic to-do list used to test App Launcher",
+    "tagline": "Add, finish and keep tasks.",
+    "description": "QA Task Desk is a small synthetic web app used only for CarrierOS App Launcher staging tests. It adds tasks, refuses blank and duplicate names, marks tasks done and keeps them after reload.",
+    "features": [{ "title": "Tasks that stay", "body": "Tasks are kept in the browser between visits." }],
+    "installSteps": ["Open the app.", "Add a task."],
+    "category": "productivity",
+    "support": { "email": "qa-task-desk@example.com" }
+  },
+  "maintainer": { "name": "CarrierOS QA", "email": "qa-task-desk@example.com" },
+  "origin": "own"
+}

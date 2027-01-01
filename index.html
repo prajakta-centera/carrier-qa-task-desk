@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Desk (QA sample)</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 36rem; margin: 3rem auto; padding: 0 1rem; color: #1d2433; }
+    h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+    form { display: flex; gap: .5rem; margin: 1.5rem 0 1rem; }
+    input[type=text] { flex: 1; padding: .5rem .75rem; border: 1px solid #c5cbd6; border-radius: 6px; }
+    button { padding: .5rem .9rem; border: 0; border-radius: 6px; background: #2457d6; color: #fff; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; border-bottom: 1px solid #eceff4; }
+    li.done span { text-decoration: line-through; color: #7a8394; }
+    li button { background: #eef2fb; color: #2457d6; }
+    #message { min-height: 1.5rem; color: #b42318; }
+    #empty-state { color: #7a8394; }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <h1>Task Desk</h1>
+    <p>A synthetic sample app used only to test CarrierOS App Launcher. It stores tasks in this browser.</p>
+    <form id="task-form">
+      <label for="task-name">Task name</label>
+      <input id="task-name" name="task" type="text" autocomplete="off" maxlength="80">
+      <button type="submit" id="add-task">Add task</button>
+    </form>
+    <p id="message" role="status"></p>
+    <p id="empty-state">No tasks yet.</p>
+    <ul id="task-list" data-testid="task-list"></ul>
+    <p><small id="task-count">0 tasks</small></p>
+  </main>
+  <script>
+    const STORAGE_KEY = "carrier-qa-task-desk";
+    const tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const form = document.getElementById("task-form");
+    const input = document.getElementById("task-name");
+    const list = document.getElementById("task-list");
+    const message = document.getElementById("message");
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function render() {
+      list.textContent = "";
+      tasks.forEach(function (task, index) {
+        const item = document.createElement("li");
+        item.className = task.done ? "done" : "";
+        const name = document.createElement("span");
+        name.textContent = task.name;
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.dataset.index = String(index);
+        toggle.textContent = task.done ? "Mark open" : "Mark done";
+        item.append(name, toggle);
+        list.append(item);
+      });
+      document.getElementById("empty-state").hidden = tasks.length > 0;
+      document.getElementById("task-count").textContent = tasks.length + (tasks.length === 1 ? " task" : " tasks");
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = input.value.trim();
+      if (!name) {
+        message.textContent = "Enter a task name.";
+        return;
+      }
+      if (tasks.some(function (task) { return task.name === name; })) {
+        message.textContent = "That task is already on the list.";
+        return;
+      }
+      tasks.push({ name: name, done: false });
+      save();
+      message.textContent = "";
+      input.value = "";
+      render();
+    });
+
+    list.addEventListener("click", function (event) {
+      const index = Number(event.target.dataset.index);
+      if (Number.isNaN(index)) return;
+      tasks[index].done = !tasks[index].done;
+      save();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

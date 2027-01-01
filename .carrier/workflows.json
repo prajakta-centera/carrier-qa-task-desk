@@ -1,0 +1,22 @@
+{
+  "criticalWorkflows": [
+    {
+      "id": "open-task-desk",
+      "name": "Open Task Desk",
+      "steps": [
+        { "action": "goto", "path": "/" },
+        { "action": "expectVisible", "selector": "#task-form" },
+        { "action": "expectText", "text": "Task Desk" }
+      ]
+    },
+    {
+      "id": "empty-list",
+      "name": "New visitor sees an empty task list",
+      "steps": [
+        { "action": "goto", "path": "/" },
+        { "action": "expectVisible", "selector": "#empty-state" },
+        { "action": "expectText", "text": "No tasks yet." }
+      ]
+    }
+  ]
+}
