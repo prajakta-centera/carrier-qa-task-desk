@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "appKey": "qa-task-desk-web",
-  "name": "QA Task Desk",
+  "appKey": "uat-task-desk",
+  "name": "UAT Task Desk",
   "surface": "web",
   "owner": { "team": "CarrierOS QA", "contact": "qa-task-desk@example.com" },
   "source": { "provider": "github", "repo": "prajakta-centera/carrier-qa-task-desk", "defaultBranch": "main" },
